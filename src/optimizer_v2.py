@@ -119,15 +119,24 @@ def run_benchmark_100():
 
     feasible = [x for x in scenarios if x["feasible"]]
     red_orig = [x["delay_reduction_vs_orig_min"] for x in feasible]
+    red_greedy = [x["delay_reduction_vs_greedy_min"] for x in feasible]
     savings = [x["simulated_net_savings_usd"] for x in feasible]
     runtimes = [x["runtime_ms"] for x in feasible]
 
     summary = {
+        "formulation": "Simplified single-hub aircraft-to-flight binary MILP (compatible aircraft assumed at same hub; no crew/FDTL or downstream rotation constraints).",
         "total_scenarios": len(scenarios),
         "feasible_scenarios": len(feasible),
+        "infeasible_scenarios": len(scenarios) - len(feasible),
         "feasibility_rate_pct": round(len(feasible) / len(scenarios) * 100, 2),
+        "orig_mean_delay_min": round(float(np.mean([x["orig_delay_min"] for x in feasible])), 2),
+        "greedy_mean_delay_min": round(float(np.mean([x["greedy_delay_min"] for x in feasible])), 2),
+        "milp_mean_delay_min": round(float(np.mean([x["milp_delay_min"] for x in feasible])), 2),
         "mean_delay_reduction_min": round(float(np.mean(red_orig)), 2),
         "median_delay_reduction_min": round(float(np.median(red_orig)), 2),
+        "worst_case_delay_reduction_min": round(float(np.min(red_orig)), 2),
+        "zero_improvement_cases": int(sum(1 for r in red_orig if r <= 0)),
+        "mean_delay_reduction_vs_greedy_min": round(float(np.mean(red_greedy)), 2),
         "max_delay_reduction_min": round(float(np.max(red_orig)), 2),
         "mean_simulated_savings_usd": round(float(np.mean(savings)), 2),
         "mean_solver_runtime_ms": round(float(np.mean(runtimes)), 2),

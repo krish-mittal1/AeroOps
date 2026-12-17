@@ -1,0 +1,41 @@
+{
+  "name": "AeroOps Intelligence",
+  "dataColors": [
+    "#4FDBC8",
+    "#818CF8",
+    "#FFB2B9",
+    "#FBBF24",
+    "#34D399",
+    "#38BDF8",
+    "#6366F1",
+    "#F472B6"
+  ],
+  "background": "#0E131C",
+  "foreground": "#DEE2EF",
+  "tableAccent": "#4FDBC8",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "color": { "solid": { "color": "#151A24" } },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": { "solid": { "color": "#2A3240" } },
+            "radius": 6
+          }
+        ],
+        "title": [
+          {
+            "fontColor": { "solid": { "color": "#DEE2EF" } },
+            "fontSize": 13
+          }
+        ]
+      }
+    }
+  }
+}

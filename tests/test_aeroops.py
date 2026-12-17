@@ -36,8 +36,8 @@ def test_ml_v2_beats_baseline():
     data = json.loads(p.read_text())
     models = {m["model"]: m for m in data["models"]}
     assert models["Model A: XGBoost (Schedule-Only)"]["roc_auc"] > 0.60
-    assert models["Model B: XGBoost (Calibrated Isotonic)"]["roc_auc"] > 0.75
-    assert models["Model B: XGBoost (Calibrated Isotonic)"]["brier_score"] < models["Majority Baseline"]["brier_score"]
+    assert models["Model B: XGBoost (Retrospective Calibrated)"]["roc_auc"] > 0.75
+    assert models["Model B: XGBoost (Retrospective Calibrated)"]["brier_score"] < models["Majority Baseline"]["brier_score"]
 
 
 def test_or_benchmark_100_feasible():
@@ -78,3 +78,10 @@ def test_fastapi_endpoints_and_validation():
 
     r_bad = client.post("/api/predict", json={"AIRLINE": "AA"})
     assert r_bad.status_code == 422
+
+    r_ok = client.post("/api/predict", json={
+        "AIRLINE": "AA", "ORIGIN_AIRPORT": "ORD", "DESTINATION_AIRPORT": "DFW",
+        "DEP_HOUR": 18, "DISTANCE": 802, "SCHEDULED_TIME": 145
+    })
+    assert r_ok.status_code == 200
+    assert r_ok.json()["model_used"] == "Model A: XGBoost (Schedule-Only Calibrated)"

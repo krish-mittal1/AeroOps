@@ -1,5 +1,7 @@
 {
+  "target": "IS_DELAYED_15 (Arrival Delay >= 15 min)",
   "split": "Train: Jan 1-Feb 21 | Cal/Val: Feb 22-28 | Test: Mar 1-31",
+  "model_b_cutoff": "30 min before SCHEDULED_DEP_UTC (retrospective tail assignment)",
   "models": [
     {
       "model": "Majority Baseline",
@@ -32,97 +34,73 @@
       "f1": 0.0029,
       "roc_auc": 0.5837,
       "pr_auc_avg_precision": 0.2373,
-      "brier_score": 0.155
+      "brier_score": 0.1549
     },
     {
       "model": "Model A: Logistic Regression",
       "threshold": 0.5,
-      "accuracy": 0.5719,
-      "precision": 0.2516,
-      "recall": 0.6211,
-      "f1": 0.3581,
-      "roc_auc": 0.6203,
+      "accuracy": 0.5724,
+      "precision": 0.2517,
+      "recall": 0.6206,
+      "f1": 0.3582,
+      "roc_auc": 0.6204,
       "pr_auc_avg_precision": 0.2618,
-      "brier_score": 0.2512
+      "brier_score": 0.2511
     },
     {
       "model": "Model A: Random Forest",
       "threshold": 0.5,
-      "accuracy": 0.8053,
-      "precision": 0.3413,
-      "recall": 0.0134,
-      "f1": 0.0257,
-      "roc_auc": 0.6186,
-      "pr_auc_avg_precision": 0.2594,
-      "brier_score": 0.1531
+      "accuracy": 0.8051,
+      "precision": 0.3294,
+      "recall": 0.0132,
+      "f1": 0.0254,
+      "roc_auc": 0.6178,
+      "pr_auc_avg_precision": 0.2596,
+      "brier_score": 0.1533
     },
     {
       "model": "Model A: XGBoost (Schedule-Only)",
       "threshold": 0.5,
-      "accuracy": 0.7922,
-      "precision": 0.3275,
-      "recall": 0.0764,
-      "f1": 0.1239,
-      "roc_auc": 0.6221,
-      "pr_auc_avg_precision": 0.2649,
+      "accuracy": 0.7919,
+      "precision": 0.3259,
+      "recall": 0.0773,
+      "f1": 0.1249,
+      "roc_auc": 0.6227,
+      "pr_auc_avg_precision": 0.2651,
       "brier_score": 0.1571
     },
     {
-      "model": "Model B: XGBoost (Near-Departure Raw)",
+      "model": "Model A: XGBoost (Calibrated)",
       "threshold": 0.5,
-      "accuracy": 0.8564,
-      "precision": 0.754,
-      "recall": 0.3756,
-      "f1": 0.5015,
-      "roc_auc": 0.7906,
-      "pr_auc_avg_precision": 0.6108,
-      "brier_score": 0.1129
+      "accuracy": 0.8073,
+      "precision": 0.4323,
+      "recall": 0.0078,
+      "f1": 0.0153,
+      "roc_auc": 0.6225,
+      "pr_auc_avg_precision": 0.2616,
+      "brier_score": 0.1593
     },
     {
-      "model": "Model B: XGBoost (Calibrated Isotonic)",
+      "model": "Model B: XGBoost (Retrospective Raw)",
       "threshold": 0.5,
-      "accuracy": 0.8575,
-      "precision": 0.777,
-      "recall": 0.3631,
-      "f1": 0.495,
-      "roc_auc": 0.7904,
-      "pr_auc_avg_precision": 0.6042,
-      "brier_score": 0.1149
-    }
-  ],
-  "threshold_sensitivity": [
-    {
-      "model": "Model B Calibrated (t=0.3)",
-      "threshold": 0.3,
-      "accuracy": 0.8064,
-      "precision": 0.497,
-      "recall": 0.5628,
-      "f1": 0.5279,
-      "roc_auc": 0.7904,
-      "pr_auc_avg_precision": 0.6042,
-      "brier_score": 0.1149
+      "accuracy": 0.8294,
+      "precision": 0.5898,
+      "recall": 0.3708,
+      "f1": 0.4553,
+      "roc_auc": 0.7873,
+      "pr_auc_avg_precision": 0.5013,
+      "brier_score": 0.1246
     },
     {
-      "model": "Model B Calibrated (t=0.4)",
-      "threshold": 0.4,
-      "accuracy": 0.8538,
-      "precision": 0.7139,
-      "recall": 0.4,
-      "f1": 0.5127,
-      "roc_auc": 0.7904,
-      "pr_auc_avg_precision": 0.6042,
-      "brier_score": 0.1149
-    },
-    {
-      "model": "Model B Calibrated (t=0.5)",
+      "model": "Model B: XGBoost (Retrospective Calibrated)",
       "threshold": 0.5,
-      "accuracy": 0.8575,
-      "precision": 0.777,
-      "recall": 0.3631,
-      "f1": 0.495,
-      "roc_auc": 0.7904,
-      "pr_auc_avg_precision": 0.6042,
-      "brier_score": 0.1149
+      "accuracy": 0.8262,
+      "precision": 0.5621,
+      "recall": 0.4355,
+      "f1": 0.4907,
+      "roc_auc": 0.787,
+      "pr_auc_avg_precision": 0.4952,
+      "brier_score": 0.1277
     }
   ]
 }

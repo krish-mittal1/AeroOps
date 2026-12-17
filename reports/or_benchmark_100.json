@@ -1,11 +1,19 @@
 {
+  "formulation": "Simplified single-hub aircraft-to-flight binary MILP (compatible aircraft assumed at same hub; no crew/FDTL or downstream rotation constraints).",
   "total_scenarios": 100,
   "feasible_scenarios": 100,
+  "infeasible_scenarios": 0,
   "feasibility_rate_pct": 100.0,
+  "orig_mean_delay_min": 123.96,
+  "greedy_mean_delay_min": 107.33,
+  "milp_mean_delay_min": 44.93,
   "mean_delay_reduction_min": 79.04,
   "median_delay_reduction_min": 67.61,
+  "worst_case_delay_reduction_min": -140.6,
+  "zero_improvement_cases": 23,
+  "mean_delay_reduction_vs_greedy_min": 62.4,
   "max_delay_reduction_min": 281.98,
   "mean_simulated_savings_usd": 8141.52,
-  "mean_solver_runtime_ms": 10.7,
+  "mean_solver_runtime_ms": 14.32,
   "note": "All financial figures are simulated under assumed delay/swap costs, not actual airline savings."
 }

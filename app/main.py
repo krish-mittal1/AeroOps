@@ -9,7 +9,7 @@ from pydantic import BaseModel
 app = FastAPI(title="AeroOps Intelligence", version="3.0.0")
 
 REPORTS_DIR = Path("reports")
-MODEL_PATH = Path("models/xgb_delay_model.pkl")
+MODEL_A_PATH = Path("models/model_a_schedule.pkl")
 
 
 class FlightPredictRequest(BaseModel):
@@ -44,17 +44,24 @@ def get_all_metrics():
 
 @app.post("/api/predict")
 def predict_delay(req: FlightPredictRequest):
-    if not MODEL_PATH.exists():
-        raise HTTPException(status_code=503, detail="Model not trained yet.")
-    with open(MODEL_PATH, "rb") as f:
-        model = pickle.load(f)
-    df_in = pd.DataFrame([req.model_dump()])
-    prob = float(model.predict_proba(df_in)[0, 1])
+    if not MODEL_A_PATH.exists():
+        raise HTTPException(status_code=503, detail="Schedule-Only model (model_a_schedule.pkl) not trained yet.")
+    with open(MODEL_A_PATH, "rb") as f:
+        bundle = pickle.load(f)
+    route = f"{req.ORIGIN_AIRPORT.upper()}_{req.DESTINATION_AIRPORT.upper()}"
+    hist_rate = bundle["route_rate_map"].get(route, bundle["global_mean"])
+    row = req.model_dump()
+    row["HIST_ROUTE_DELAY_RATE"] = hist_rate
+    df_in = pd.DataFrame([row])
+    raw_prob = float(bundle["model"].predict_proba(df_in)[0, 1])
+    prob = float(bundle["calibrator"].transform([raw_prob])[0])
     pred = int(prob >= 0.5)
     return {
+        "model_used": "Model A: XGBoost (Schedule-Only Calibrated)",
+        "target": "Arrival Delay >= 15 min",
         "delay_probability_pct": round(prob * 100, 2),
         "predicted_delayed_15": pred,
-        "risk_tier": "Elevated Risk" if prob >= 0.5 else ("Moderate Risk" if prob >= 0.25 else "Low Risk"),
+        "risk_tier": "Elevated Risk" if prob >= 0.35 else ("Moderate Risk" if prob >= 0.20 else "Low Risk"),
     }
 
 
@@ -62,8 +69,14 @@ def predict_delay(req: FlightPredictRequest):
 def dashboard():
     eda = load_json("eda_summary.json")
     eda_v2 = load_json("eda_v2_stats.json")
+    ml = load_json("ml_v2_metrics.json")
     opt = load_json("or_benchmark_100.json")
     leg_stats = eda_v2.get("consecutive_leg_analysis", {})
+    models_map = {m["model"]: m for m in ml.get("models", [])}
+    model_b = models_map.get("Model B: XGBoost (Retrospective Calibrated)", {})
+    mb_roc = model_b.get("roc_auc", "Unavailable")
+    mb_pr = model_b.get("pr_auc_avg_precision", "Unavailable")
+    mb_brier = model_b.get("brier_score", "Unavailable")
 
     hourly_rates = [d["delay_rate_pct"] for d in eda.get("hourly_delay_rate", [])]
     if not hourly_rates:
@@ -208,10 +221,10 @@ globalThis.tailwind.config = {{
             <span class="px-gutter-sm py-gutter-xs rounded-full bg-ml-container text-on-ml-container font-metric text-label-sm">ML</span>
           </header>
           <div class="flex flex-col gap-gutter-sm">
-            <p class="font-display text-display-lg-mobile lg:text-display-lg text-ml tabular-nums">0.7904</p>
+            <p class="font-display text-display-lg-mobile lg:text-display-lg text-ml tabular-nums">{mb_roc}</p>
             <div class="flex items-center justify-between pt-gutter-xs border-t border-outline-variant">
-              <span class="font-body text-body-sm text-on-surface-variant">PR-AUC: 0.6042</span>
-              <span class="font-metric text-metric-md text-on-surface tabular-nums">Brier: 0.1149</span>
+              <span class="font-body text-body-sm text-on-surface-variant">PR-AUC: {mb_pr}</span>
+              <span class="font-metric text-metric-md text-on-surface tabular-nums">Brier: {mb_brier}</span>
             </div>
           </div>
         </article>
@@ -346,7 +359,7 @@ globalThis.tailwind.config = {{
               <label class="flex flex-col gap-gutter-xs"><span class="font-label text-label-md text-on-surface-variant">Sched Time (min)</span><input id="inp-sched" type="number" min="20" max="800" value="145" class="w-full rounded bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-metric text-metric-md text-on-surface tabular-nums"></label>
             </form>
             <footer class="flex items-center justify-between gap-gutter-md pt-gutter-sm border-t border-outline-variant">
-              <span class="font-body text-body-sm text-on-surface-variant">Live XGBoost Inference via /api/predict</span>
+              <span class="font-body text-body-sm text-on-surface-variant">Model A (Schedule-Only Calibrated) &middot; Target: Arrival Delay &ge;15m</span>
               <button id="predict-btn" type="button" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary-container text-on-primary-container font-label text-label-md hover:bg-primary">
                 <span class="material-symbols-outlined text-[18px]">bolt</span><span>Predict Delay Risk</span>
               </button>

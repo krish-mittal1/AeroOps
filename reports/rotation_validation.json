@@ -1,13 +1,10 @@
 {
   "date": "2015-03-15",
+  "timeline": "UTC (airport-specific IANA timezones)",
   "total_aircraft_tails": 3751,
-  "valid_multi_leg_chains": 1388,
-  "broken_airport_continuity": 68,
-  "unrealistic_turnaround_lt_15m": 2005,
-  "linked_legs_evaluated": 6732,
-  "propagation_mae_vs_actual_min": 9.46,
-  "assumptions": {
-    "min_turnaround_min": 35.0,
-    "note": "Deterministic propagation assumes constant en-route flight time and no unscheduled aircraft swaps."
-  }
+  "valid_multi_leg_chains": 3159,
+  "broken_airport_continuity": 74,
+  "unrealistic_turnaround_lt_15m": 228,
+  "linked_legs_evaluated": 11449,
+  "propagation_mae_vs_actual_min": 8.5
 }
