@@ -1,4 +1,5 @@
 import json
+import os
 import pickle
 from pathlib import Path
 import pandas as pd
@@ -29,6 +30,11 @@ def load_json(name: str) -> dict:
         return {}
     with open(p, "r") as f:
         return json.load(f)
+
+
+@app.get("/api/version")
+def get_version():
+    return {"version": "3.0.0", "git_sha": os.getenv("GIT_SHA", "unknown")}
 
 
 @app.get("/api/metrics")
@@ -455,4 +461,4 @@ globalThis.tailwind.config = {{
     }})();
   </script>
 </body></html>"""
-    return HTMLResponse(content=html)
+    return HTMLResponse(content=html, headers={"Cache-Control": "no-store"})
