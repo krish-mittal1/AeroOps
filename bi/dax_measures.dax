@@ -1,0 +1,27 @@
+// AeroOps Intelligence — Power BI DAX Measures
+// Star Schema: fact_flights -> dim_airlines, dim_airports, dim_dates
+
+Total Flights = COUNTROWS(fact_flights)
+
+Operated Flights = CALCULATE(COUNTROWS(fact_flights), fact_flights[cancelled] = 0)
+
+Cancelled Flights = CALCULATE(COUNTROWS(fact_flights), fact_flights[cancelled] = 1)
+
+Cancellation Rate % = DIVIDE([Cancelled Flights], [Total Flights], 0) * 100
+
+Delayed Flights (>=15m) = CALCULATE(COUNTROWS(fact_flights), fact_flights[is_delayed_15] = 1)
+
+Delay Rate % = DIVIDE([Delayed Flights (>=15m)], [Operated Flights], 0) * 100
+
+On-Time Performance (OTP) % = 100 - [Delay Rate %]
+
+Avg Arrival Delay (min) = CALCULATE(AVERAGE(fact_flights[arrival_delay]), fact_flights[cancelled] = 0)
+
+Late Aircraft Share % =
+DIVIDE(
+    SUM(fact_flights[late_aircraft_delay]),
+    SUM(fact_flights[airline_delay]) + SUM(fact_flights[weather_delay]) +
+    SUM(fact_flights[air_system_delay]) + SUM(fact_flights[security_delay]) +
+    SUM(fact_flights[late_aircraft_delay]),
+    0
+) * 100
