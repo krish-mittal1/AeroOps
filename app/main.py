@@ -77,6 +77,19 @@ def dashboard():
     weather_d = causes.get("WEATHER_DELAY", 5.47)
     security_d = causes.get("SECURITY_DELAY", 0.11)
 
+    airport_rows = "".join(
+        f"<tr class='border-b border-outline-variant'><td class='py-1.5 font-metric text-primary'>{a['ORIGIN_AIRPORT']}</td>"
+        f"<td class='py-1.5 font-metric tabular-nums'>{a['flights']:,}</td>"
+        f"<td class='py-1.5 font-metric text-tertiary tabular-nums'>{a['delay_rate_pct']}%</td></tr>"
+        for a in eda.get("top_10_delayed_airports", [])[:6]
+    )
+    airline_bars = "".join(
+        f"<div class='flex flex-col gap-1'><div class='flex justify-between text-xs'><span class='font-label'>{a['IATA_CODE']} &middot; {a['AIRLINE_NAME']}</span>"
+        f"<span class='font-metric tabular-nums text-primary'>{a['delay_rate_pct']}%</span></div>"
+        f"<div class='w-full h-2 rounded-sm bg-surface-container'><div class='h-full bg-primary-container rounded-sm' style='width:{min(100, a['delay_rate_pct']*2.2):.1f}%'></div></div></div>"
+        for a in eda.get("airline_performance", [])[:6]
+    )
+
     html = f"""<!DOCTYPE html><html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -89,14 +102,14 @@ globalThis.tailwind.config = {{
   theme: {{
     extend: {{
       colors: {{
-        'primary': '#4FDBC8', 'on-primary': '#003731', 'primary-container': '#14B8A6', 'on-primary-container': '#002924',
-        'secondary': '#C0C1FF', 'tertiary': '#FFB2B9', 'tertiary-container': '#A93349', 'on-tertiary-container': '#FFDADC',
-        'surface': '#0E131C', 'surface-container-lowest': '#090E17', 'surface-container-low': '#151A24',
-        'surface-container': '#1B212C', 'surface-container-high': '#232936', 'surface-container-highest': '#2E3544',
-        'on-surface': '#DEE2EF', 'on-surface-variant': '#9BA7B4', 'outline-variant': '#2A3240',
-        'obs': '#34D399', 'obs-container': '#064E3B', 'on-obs-container': '#A7F3D0',
-        'ml': '#818CF8', 'ml-container': '#1E1B4B', 'on-ml-container': '#C7D2FE',
-        'sim': '#FBBF24', 'sim-container': '#451A03', 'on-sim-container': '#FDE68A',
+        'primary': '#0033A0', 'on-primary': '#FFFFFF', 'primary-container': '#0033A0', 'on-primary-container': '#FFFFFF',
+        'secondary': '#334155', 'tertiary': '#B91C1C', 'tertiary-container': '#DC2626', 'on-tertiary-container': '#FFFFFF',
+        'surface': '#F8FAFC', 'surface-container-lowest': '#FFFFFF', 'surface-container-low': '#FFFFFF',
+        'surface-container': '#F1F5F9', 'surface-container-high': '#E2E8F0', 'surface-container-highest': '#E2E8F0',
+        'on-surface': '#0F172A', 'on-surface-variant': '#475569', 'outline-variant': '#E2E8F0',
+        'obs': '#047857', 'obs-container': '#ECFDF5', 'on-obs-container': '#065F46',
+        'ml': '#1D4ED8', 'ml-container': '#EFF6FF', 'on-ml-container': '#1E40AF',
+        'sim': '#B45309', 'sim-container': '#FFFBEB', 'on-sim-container': '#92400E',
       }},
       borderRadius: {{ 'sm': '2px', 'DEFAULT': '2px', 'md': '4px', 'lg': '6px', 'full': '9999px' }},
       spacing: {{ 'gutter-xs': '4px', 'gutter-sm': '8px', 'gutter-md': '16px', 'gutter-lg': '24px', 'gutter-xl': '32px', 'section': '24px', 'page-margin': '24px' }},
@@ -236,25 +249,19 @@ globalThis.tailwind.config = {{
           <div class="relative w-full bg-surface-container-lowest border border-outline-variant rounded p-gutter-md">
             <div id="hourly-tooltip" class="hidden absolute top-3 right-3 px-gutter-sm py-gutter-xs rounded bg-surface-container-high border border-outline-variant font-metric text-label-sm text-on-surface tabular-nums pointer-events-none z-10"></div>
             <svg id="hourly-chart" viewBox="0 0 600 220" class="w-full h-56 overflow-visible">
-              <defs>
-                <linearGradient id="curveFill" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#4FDBC8" stop-opacity="0.24"></stop>
-                  <stop offset="100%" stop-color="#4FDBC8" stop-opacity="0.01"></stop>
-                </linearGradient>
-              </defs>
               <g class="text-outline-variant" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3">
                 <line x1="40" y1="20" x2="584" y2="20"></line><line x1="40" y1="60" x2="584" y2="60"></line>
                 <line x1="40" y1="100" x2="584" y2="100"></line><line x1="40" y1="140" x2="584" y2="140"></line>
                 <line x1="40" y1="180" x2="584" y2="180"></line>
               </g>
-              <g fill="#9BA7B4" font-family="Geist Mono, monospace" font-size="11" text-anchor="end">
+              <g fill="#64748B" font-family="Geist Mono, monospace" font-size="11" text-anchor="end">
                 <text x="32" y="24">30%</text><text x="32" y="64">25%</text><text x="32" y="104">20%</text><text x="32" y="144">15%</text><text x="32" y="184">10%</text>
               </g>
-              <g fill="#9BA7B4" font-family="Geist Mono, monospace" font-size="11" text-anchor="middle">
+              <g fill="#64748B" font-family="Geist Mono, monospace" font-size="11" text-anchor="middle">
                 <text x="40" y="204">00:00</text><text x="158" y="204">05:00</text><text x="276" y="204">10:00</text><text x="394" y="204">15:00</text><text x="512" y="204">20:00</text><text x="583" y="204">23:00</text>
               </g>
-              <path id="curve-area" fill="url(#curveFill)"></path>
-              <path id="curve-line" fill="none" stroke="#4FDBC8" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round"></path>
+              <path id="curve-area" fill="#0033A0" fill-opacity="0.06"></path>
+              <path id="curve-line" fill="none" stroke="#0033A0" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round"></path>
               <g id="curve-points"></g>
             </svg>
           </div>
@@ -281,6 +288,26 @@ globalThis.tailwind.config = {{
         </article>
       </section>
 
+      <section class="grid grid-cols-1 lg:grid-cols-2 items-stretch gap-gutter-md">
+        <article class="bg-surface-container-low border border-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between">
+            <h2 class="font-headline text-headline-md text-on-surface">Top Delayed Airlines (Q1)</h2>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-obs-container text-on-obs-container font-metric text-label-sm">OBS</span>
+          </header>
+          <div class="flex flex-col gap-gutter-sm">{airline_bars}</div>
+        </article>
+        <article class="bg-surface-container-low border border-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between">
+            <h2 class="font-headline text-headline-md text-on-surface">Top Delayed Origin Airports (&ge;5K Flights)</h2>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-obs-container text-on-obs-container font-metric text-label-sm">OBS</span>
+          </header>
+          <table class="w-full text-left text-xs">
+            <thead><tr class="border-b border-outline-variant text-on-surface-variant"><th>Airport</th><th>Flights</th><th>Delay Rate</th></tr></thead>
+            <tbody>{airport_rows}</tbody>
+          </table>
+        </article>
+      </section>
+
       <section id="predictor">
         <article class="bg-surface-container-low border border-outline-variant rounded p-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
           <div class="lg:col-span-7 flex flex-col justify-between gap-gutter-md">
@@ -296,9 +323,24 @@ globalThis.tailwind.config = {{
               </div>
             </header>
             <form class="grid grid-cols-2 sm:grid-cols-3 gap-gutter-md">
-              <label class="flex flex-col gap-gutter-xs"><span class="font-label text-label-md text-on-surface-variant">Airline</span><input id="inp-airline" type="text" value="AA" maxlength="3" class="w-full rounded bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-metric text-metric-md text-on-surface uppercase"></label>
-              <label class="flex flex-col gap-gutter-xs"><span class="font-label text-label-md text-on-surface-variant">Origin</span><input id="inp-origin" type="text" value="ORD" maxlength="3" class="w-full rounded bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-metric text-metric-md text-on-surface uppercase"></label>
-              <label class="flex flex-col gap-gutter-xs"><span class="font-label text-label-md text-on-surface-variant">Destination</span><input id="inp-dest" type="text" value="DFW" maxlength="3" class="w-full rounded bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-metric text-metric-md text-on-surface uppercase"></label>
+              <datalist id="airline-list">
+                <option value="AA">American Airlines</option><option value="DL">Delta Air Lines</option><option value="UA">United Airlines</option>
+                <option value="WN">Southwest Airlines</option><option value="B6">JetBlue Airways</option><option value="AS">Alaska Airlines</option>
+                <option value="NK">Spirit Airlines</option><option value="F9">Frontier Airlines</option><option value="HA">Hawaiian Airlines</option>
+                <option value="MQ">American Eagle</option><option value="OO">SkyWest Airlines</option><option value="EV">ExpressJet</option>
+                <option value="US">US Airways</option><option value="VX">Virgin America</option>
+              </datalist>
+              <datalist id="airport-list">
+                <option value="ATL">Atlanta</option><option value="ORD">Chicago O'Hare</option><option value="DFW">Dallas/Fort Worth</option>
+                <option value="DEN">Denver</option><option value="LAX">Los Angeles</option><option value="SFO">San Francisco</option>
+                <option value="JFK">New York JFK</option><option value="LAS">Las Vegas</option><option value="PHX">Phoenix</option>
+                <option value="IAH">Houston</option><option value="CLT">Charlotte</option><option value="MIA">Miami</option>
+                <option value="MCO">Orlando</option><option value="SEA">Seattle</option><option value="MSP">Minneapolis</option>
+                <option value="DTW">Detroit</option><option value="BOS">Boston</option><option value="EWR">Newark</option><option value="LGA">LaGuardia</option>
+              </datalist>
+              <label class="flex flex-col gap-gutter-xs"><span class="font-label text-label-md text-on-surface-variant">Airline</span><input id="inp-airline" list="airline-list" type="text" value="AA" maxlength="3" class="w-full rounded bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-metric text-metric-md text-on-surface uppercase"></label>
+              <label class="flex flex-col gap-gutter-xs"><span class="font-label text-label-md text-on-surface-variant">Origin</span><input id="inp-origin" list="airport-list" type="text" value="ORD" maxlength="3" class="w-full rounded bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-metric text-metric-md text-on-surface uppercase"></label>
+              <label class="flex flex-col gap-gutter-xs"><span class="font-label text-label-md text-on-surface-variant">Destination</span><input id="inp-dest" list="airport-list" type="text" value="DFW" maxlength="3" class="w-full rounded bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-metric text-metric-md text-on-surface uppercase"></label>
               <label class="flex flex-col gap-gutter-xs"><span class="font-label text-label-md text-on-surface-variant">Dep Hour (0&ndash;23)</span><input id="inp-hour" type="number" min="0" max="23" value="18" class="w-full rounded bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-metric text-metric-md text-on-surface tabular-nums"></label>
               <label class="flex flex-col gap-gutter-xs"><span class="font-label text-label-md text-on-surface-variant">Distance (mi)</span><input id="inp-dist" type="number" min="50" max="5000" value="802" class="w-full rounded bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-metric text-metric-md text-on-surface tabular-nums"></label>
               <label class="flex flex-col gap-gutter-xs"><span class="font-label text-label-md text-on-surface-variant">Sched Time (min)</span><input id="inp-sched" type="number" min="20" max="800" value="145" class="w-full rounded bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-metric text-metric-md text-on-surface tabular-nums"></label>
@@ -353,8 +395,8 @@ globalThis.tailwind.config = {{
         const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
         c.setAttribute('cx', pt.x.toFixed(1)); c.setAttribute('cy', pt.y.toFixed(1));
         c.setAttribute('r', (pt.hr === 18 || pt.hr === 5) ? '4.5' : '3');
-        c.setAttribute('fill', pt.hr === 18 ? '#FFB2B9' : '#4FDBC8');
-        c.setAttribute('stroke', '#090E17'); c.setAttribute('stroke-width', '1.5');
+        c.setAttribute('fill', pt.hr === 18 ? '#DC2626' : '#0033A0');
+        c.setAttribute('stroke', '#FFFFFF'); c.setAttribute('stroke-width', '1.5');
         c.style.cursor = 'pointer';
         c.addEventListener('mouseenter', () => {{ tooltip.textContent = `${{String(pt.hr).padStart(2,'0')}}:00 · ${{pt.rate.toFixed(1)}}%`; tooltip.classList.remove('hidden'); }});
         c.addEventListener('mouseleave', () => tooltip.classList.add('hidden'));
@@ -387,6 +429,12 @@ globalThis.tailwind.config = {{
           document.getElementById('inp-hour').value = hr;
           document.getElementById('inp-dist').value = dist;
           document.getElementById('inp-sched').value = sched;
+          document.querySelectorAll('.preset-btn').forEach((b) => {{
+            b.classList.remove('border-primary', 'text-primary');
+            b.classList.add('border-outline-variant', 'text-on-surface-variant');
+          }});
+          btn.classList.remove('border-outline-variant', 'text-on-surface-variant');
+          btn.classList.add('border-primary', 'text-primary');
           runPredict();
         }});
       }});
