@@ -1,0 +1,279 @@
+{
+  "total_operated_flights": 1356814,
+  "overall_delay_rate_pct": 21.12,
+  "avg_arrival_delay_min": 6.24,
+  "airline_performance": [
+    {
+      "IATA_CODE": "F9",
+      "AIRLINE_NAME": "Frontier Airlines Inc.",
+      "flights": 19306,
+      "delay_rate_pct": 35.09
+    },
+    {
+      "IATA_CODE": "MQ",
+      "AIRLINE_NAME": "American Eagle Airlines Inc.",
+      "flights": 76622,
+      "delay_rate_pct": 32.76
+    },
+    {
+      "IATA_CODE": "B6",
+      "AIRLINE_NAME": "JetBlue Airways",
+      "flights": 60892,
+      "delay_rate_pct": 28.56
+    },
+    {
+      "IATA_CODE": "NK",
+      "AIRLINE_NAME": "Spirit Air Lines",
+      "flights": 25699,
+      "delay_rate_pct": 28.08
+    },
+    {
+      "IATA_CODE": "EV",
+      "AIRLINE_NAME": "Atlantic Southeast Airlines",
+      "flights": 141964,
+      "delay_rate_pct": 22.63
+    },
+    {
+      "IATA_CODE": "UA",
+      "AIRLINE_NAME": "United Air Lines Inc.",
+      "flights": 115406,
+      "delay_rate_pct": 22.25
+    },
+    {
+      "IATA_CODE": "AA",
+      "AIRLINE_NAME": "American Airlines Inc.",
+      "flights": 124694,
+      "delay_rate_pct": 21.83
+    },
+    {
+      "IATA_CODE": "OO",
+      "AIRLINE_NAME": "Skywest Airlines Inc.",
+      "flights": 138539,
+      "delay_rate_pct": 21.19
+    },
+    {
+      "IATA_CODE": "US",
+      "AIRLINE_NAME": "US Airways Inc.",
+      "flights": 94634,
+      "delay_rate_pct": 20.01
+    },
+    {
+      "IATA_CODE": "VX",
+      "AIRLINE_NAME": "Virgin America",
+      "flights": 13497,
+      "delay_rate_pct": 18.86
+    },
+    {
+      "IATA_CODE": "WN",
+      "AIRLINE_NAME": "Southwest Airlines Co.",
+      "flights": 291458,
+      "delay_rate_pct": 18.86
+    },
+    {
+      "IATA_CODE": "DL",
+      "AIRLINE_NAME": "Delta Air Lines Inc.",
+      "flights": 196253,
+      "delay_rate_pct": 15.8
+    },
+    {
+      "IATA_CODE": "HA",
+      "AIRLINE_NAME": "Hawaiian Airlines Inc.",
+      "flights": 18475,
+      "delay_rate_pct": 14.63
+    },
+    {
+      "IATA_CODE": "AS",
+      "AIRLINE_NAME": "Alaska Airlines Inc.",
+      "flights": 39375,
+      "delay_rate_pct": 14.12
+    }
+  ],
+  "hourly_delay_rate": [
+    {
+      "DEP_HOUR": 0,
+      "flights": 2659,
+      "delay_rate_pct": 16.77
+    },
+    {
+      "DEP_HOUR": 1,
+      "flights": 1498,
+      "delay_rate_pct": 21.23
+    },
+    {
+      "DEP_HOUR": 2,
+      "flights": 326,
+      "delay_rate_pct": 19.63
+    },
+    {
+      "DEP_HOUR": 3,
+      "flights": 138,
+      "delay_rate_pct": 22.46
+    },
+    {
+      "DEP_HOUR": 4,
+      "flights": 226,
+      "delay_rate_pct": 18.14
+    },
+    {
+      "DEP_HOUR": 5,
+      "flights": 20281,
+      "delay_rate_pct": 9.71
+    },
+    {
+      "DEP_HOUR": 6,
+      "flights": 95746,
+      "delay_rate_pct": 11.61
+    },
+    {
+      "DEP_HOUR": 7,
+      "flights": 88049,
+      "delay_rate_pct": 13.93
+    },
+    {
+      "DEP_HOUR": 8,
+      "flights": 92795,
+      "delay_rate_pct": 16.1
+    },
+    {
+      "DEP_HOUR": 9,
+      "flights": 82932,
+      "delay_rate_pct": 17.47
+    },
+    {
+      "DEP_HOUR": 10,
+      "flights": 86800,
+      "delay_rate_pct": 19.22
+    },
+    {
+      "DEP_HOUR": 11,
+      "flights": 86773,
+      "delay_rate_pct": 19.93
+    },
+    {
+      "DEP_HOUR": 12,
+      "flights": 81864,
+      "delay_rate_pct": 20.68
+    },
+    {
+      "DEP_HOUR": 13,
+      "flights": 91048,
+      "delay_rate_pct": 22.04
+    },
+    {
+      "DEP_HOUR": 14,
+      "flights": 79578,
+      "delay_rate_pct": 23.65
+    },
+    {
+      "DEP_HOUR": 15,
+      "flights": 85650,
+      "delay_rate_pct": 23.92
+    },
+    {
+      "DEP_HOUR": 16,
+      "flights": 80921,
+      "delay_rate_pct": 25.0
+    },
+    {
+      "DEP_HOUR": 17,
+      "flights": 94317,
+      "delay_rate_pct": 26.03
+    },
+    {
+      "DEP_HOUR": 18,
+      "flights": 76972,
+      "delay_rate_pct": 27.81
+    },
+    {
+      "DEP_HOUR": 19,
+      "flights": 78498,
+      "delay_rate_pct": 27.72
+    },
+    {
+      "DEP_HOUR": 20,
+      "flights": 57607,
+      "delay_rate_pct": 27.42
+    },
+    {
+      "DEP_HOUR": 21,
+      "flights": 42280,
+      "delay_rate_pct": 25.19
+    },
+    {
+      "DEP_HOUR": 22,
+      "flights": 21444,
+      "delay_rate_pct": 21.47
+    },
+    {
+      "DEP_HOUR": 23,
+      "flights": 8412,
+      "delay_rate_pct": 19.47
+    }
+  ],
+  "delay_causes_minutes": {
+    "LATE_AIRCRAFT_DELAY": 6497873,
+    "AIRLINE_DELAY": 5239495,
+    "AIR_SYSTEM_DELAY": 3856121,
+    "WEATHER_DELAY": 903013,
+    "SECURITY_DELAY": 17866
+  },
+  "delay_causes_pct": {
+    "LATE_AIRCRAFT_DELAY": 39.35,
+    "AIRLINE_DELAY": 31.73,
+    "AIR_SYSTEM_DELAY": 23.35,
+    "WEATHER_DELAY": 5.47,
+    "SECURITY_DELAY": 0.11
+  },
+  "top_10_delayed_airports": [
+    {
+      "ORIGIN_AIRPORT": "LGA",
+      "flights": 25826,
+      "delay_rate_pct": 31.96
+    },
+    {
+      "ORIGIN_AIRPORT": "ORD",
+      "flights": 67731,
+      "delay_rate_pct": 30.33
+    },
+    {
+      "ORIGIN_AIRPORT": "BOS",
+      "flights": 25048,
+      "delay_rate_pct": 28.68
+    },
+    {
+      "ORIGIN_AIRPORT": "JFK",
+      "flights": 23628,
+      "delay_rate_pct": 28.55
+    },
+    {
+      "ORIGIN_AIRPORT": "PBI",
+      "flights": 7068,
+      "delay_rate_pct": 26.16
+    },
+    {
+      "ORIGIN_AIRPORT": "PHL",
+      "flights": 16126,
+      "delay_rate_pct": 25.63
+    },
+    {
+      "ORIGIN_AIRPORT": "IAD",
+      "flights": 9405,
+      "delay_rate_pct": 25.42
+    },
+    {
+      "ORIGIN_AIRPORT": "DFW",
+      "flights": 63390,
+      "delay_rate_pct": 25.35
+    },
+    {
+      "ORIGIN_AIRPORT": "DEN",
+      "flights": 50402,
+      "delay_rate_pct": 25.34
+    },
+    {
+      "ORIGIN_AIRPORT": "EWR",
+      "flights": 24458,
+      "delay_rate_pct": 24.7
+    }
+  ]
+}

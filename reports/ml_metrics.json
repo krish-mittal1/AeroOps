@@ -1,0 +1,80 @@
+{
+  "split": "Chronological (Train: Jan-Feb, Test: Mar)",
+  "train_rows": 250000,
+  "test_rows": 100000,
+  "test_positive_rate": 0.196,
+  "models": [
+    {
+      "model": "Majority Baseline",
+      "accuracy": 0.804,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.5,
+      "pr_auc": 0.196,
+      "brier_score": 0.196
+    },
+    {
+      "model": "Logistic Regression (Balanced)",
+      "accuracy": 0.4831,
+      "precision": 0.2376,
+      "recall": 0.7413,
+      "f1": 0.3599,
+      "roc_auc": 0.6115,
+      "pr_auc": 0.2603,
+      "brier_score": 0.275
+    },
+    {
+      "model": "XGBoost (Weighted)",
+      "accuracy": 0.5632,
+      "precision": 0.252,
+      "recall": 0.6242,
+      "f1": 0.3591,
+      "roc_auc": 0.6215,
+      "pr_auc": 0.2699,
+      "brier_score": 0.2462
+    }
+  ],
+  "top_10_shap_features": [
+    {
+      "feature": "num__DEP_HOUR",
+      "mean_abs_shap": 0.3829
+    },
+    {
+      "feature": "cat__AIRLINE_VX",
+      "mean_abs_shap": 0.3787
+    },
+    {
+      "feature": "num__SCHEDULED_TIME",
+      "mean_abs_shap": 0.3348
+    },
+    {
+      "feature": "cat__AIRLINE_AA",
+      "mean_abs_shap": 0.3191
+    },
+    {
+      "feature": "cat__DESTINATION_AIRPORT_SLC",
+      "mean_abs_shap": 0.2996
+    },
+    {
+      "feature": "cat__ORIGIN_AIRPORT_SLC",
+      "mean_abs_shap": 0.257
+    },
+    {
+      "feature": "num__DAY_OF_WEEK",
+      "mean_abs_shap": 0.2498
+    },
+    {
+      "feature": "cat__AIRLINE_WN",
+      "mean_abs_shap": 0.235
+    },
+    {
+      "feature": "cat__ORIGIN_AIRPORT_PHL",
+      "mean_abs_shap": 0.224
+    },
+    {
+      "feature": "cat__ORIGIN_AIRPORT_ORD",
+      "mean_abs_shap": 0.2219
+    }
+  ]
+}

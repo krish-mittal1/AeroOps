@@ -1,0 +1,188 @@
+{
+  "primary_scenario": {
+    "swap_penalty_cost": 500.0,
+    "baseline_total_delay_min": 80.0,
+    "baseline_cost_usd": 9600.0,
+    "optimized_total_delay_min": 5.0,
+    "optimized_cost_usd": 1240.0,
+    "delay_reduction_min": 75.0,
+    "estimated_net_savings_usd": 8360.0,
+    "swaps_executed": 2,
+    "assignments": [
+      {
+        "aircraft": "A1_Delayed",
+        "flight": "F3_LowPriority",
+        "delay_min": 5.0,
+        "swapped": true
+      },
+      {
+        "aircraft": "A2_OnTime",
+        "flight": "F2_MediumPriority",
+        "delay_min": 0.0,
+        "swapped": false
+      },
+      {
+        "aircraft": "A3_Standby",
+        "flight": "F1_HighPriority",
+        "delay_min": 0.0,
+        "swapped": true
+      }
+    ]
+  },
+  "sensitivity_analysis": [
+    {
+      "swap_penalty_cost": 250.0,
+      "baseline_total_delay_min": 80.0,
+      "baseline_cost_usd": 9600.0,
+      "optimized_total_delay_min": 5.0,
+      "optimized_cost_usd": 740.0,
+      "delay_reduction_min": 75.0,
+      "estimated_net_savings_usd": 8860.0,
+      "swaps_executed": 2,
+      "assignments": [
+        {
+          "aircraft": "A1_Delayed",
+          "flight": "F3_LowPriority",
+          "delay_min": 5.0,
+          "swapped": true
+        },
+        {
+          "aircraft": "A2_OnTime",
+          "flight": "F2_MediumPriority",
+          "delay_min": 0.0,
+          "swapped": false
+        },
+        {
+          "aircraft": "A3_Standby",
+          "flight": "F1_HighPriority",
+          "delay_min": 0.0,
+          "swapped": true
+        }
+      ]
+    },
+    {
+      "swap_penalty_cost": 500.0,
+      "baseline_total_delay_min": 80.0,
+      "baseline_cost_usd": 9600.0,
+      "optimized_total_delay_min": 5.0,
+      "optimized_cost_usd": 1240.0,
+      "delay_reduction_min": 75.0,
+      "estimated_net_savings_usd": 8360.0,
+      "swaps_executed": 2,
+      "assignments": [
+        {
+          "aircraft": "A1_Delayed",
+          "flight": "F3_LowPriority",
+          "delay_min": 5.0,
+          "swapped": true
+        },
+        {
+          "aircraft": "A2_OnTime",
+          "flight": "F2_MediumPriority",
+          "delay_min": 0.0,
+          "swapped": false
+        },
+        {
+          "aircraft": "A3_Standby",
+          "flight": "F1_HighPriority",
+          "delay_min": 0.0,
+          "swapped": true
+        }
+      ]
+    },
+    {
+      "swap_penalty_cost": 1000.0,
+      "baseline_total_delay_min": 80.0,
+      "baseline_cost_usd": 9600.0,
+      "optimized_total_delay_min": 5.0,
+      "optimized_cost_usd": 2240.0,
+      "delay_reduction_min": 75.0,
+      "estimated_net_savings_usd": 7360.0,
+      "swaps_executed": 2,
+      "assignments": [
+        {
+          "aircraft": "A1_Delayed",
+          "flight": "F3_LowPriority",
+          "delay_min": 5.0,
+          "swapped": true
+        },
+        {
+          "aircraft": "A2_OnTime",
+          "flight": "F2_MediumPriority",
+          "delay_min": 0.0,
+          "swapped": false
+        },
+        {
+          "aircraft": "A3_Standby",
+          "flight": "F1_HighPriority",
+          "delay_min": 0.0,
+          "swapped": true
+        }
+      ]
+    },
+    {
+      "swap_penalty_cost": 2000.0,
+      "baseline_total_delay_min": 80.0,
+      "baseline_cost_usd": 9600.0,
+      "optimized_total_delay_min": 5.0,
+      "optimized_cost_usd": 4240.0,
+      "delay_reduction_min": 75.0,
+      "estimated_net_savings_usd": 5360.0,
+      "swaps_executed": 2,
+      "assignments": [
+        {
+          "aircraft": "A1_Delayed",
+          "flight": "F3_LowPriority",
+          "delay_min": 5.0,
+          "swapped": true
+        },
+        {
+          "aircraft": "A2_OnTime",
+          "flight": "F2_MediumPriority",
+          "delay_min": 0.0,
+          "swapped": false
+        },
+        {
+          "aircraft": "A3_Standby",
+          "flight": "F1_HighPriority",
+          "delay_min": 0.0,
+          "swapped": true
+        }
+      ]
+    },
+    {
+      "swap_penalty_cost": 5000.0,
+      "baseline_total_delay_min": 80.0,
+      "baseline_cost_usd": 9600.0,
+      "optimized_total_delay_min": 80.0,
+      "optimized_cost_usd": 9600.0,
+      "delay_reduction_min": 0.0,
+      "estimated_net_savings_usd": 0.0,
+      "swaps_executed": 0,
+      "assignments": [
+        {
+          "aircraft": "A1_Delayed",
+          "flight": "F1_HighPriority",
+          "delay_min": 80.0,
+          "swapped": false
+        },
+        {
+          "aircraft": "A2_OnTime",
+          "flight": "F2_MediumPriority",
+          "delay_min": 0.0,
+          "swapped": false
+        },
+        {
+          "aircraft": "A3_Standby",
+          "flight": "F3_LowPriority",
+          "delay_min": 0.0,
+          "swapped": false
+        }
+      ]
+    }
+  ],
+  "assumptions": {
+    "delay_cost_per_min_usd": 60.0,
+    "note": "Simulated operational savings based on assumed delay & swap costs; not actual airline financial data."
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "total_scenarios": 100,
+  "feasible_scenarios": 100,
+  "feasibility_rate_pct": 100.0,
+  "mean_delay_reduction_min": 79.04,
+  "median_delay_reduction_min": 67.61,
+  "max_delay_reduction_min": 281.98,
+  "mean_simulated_savings_usd": 8141.52,
+  "mean_solver_runtime_ms": 10.7,
+  "note": "All financial figures are simulated under assumed delay/swap costs, not actual airline savings."
+}

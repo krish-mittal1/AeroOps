@@ -1,0 +1,18 @@
+{
+  "cancellation_breakdown": {
+    "Weather": 29331,
+    "Carrier": 8183,
+    "National Air System": 5980,
+    "Security": 7
+  },
+  "consecutive_leg_analysis": {
+    "total_linked_legs": 1015860,
+    "pearson_r": 0.6013,
+    "pearson_p_value": 0.0,
+    "spearman_rho": 0.5227,
+    "avg_next_dep_delay_when_inbound_late_15m": 44.15,
+    "avg_next_dep_delay_when_inbound_ontime": 3.09,
+    "median_turnaround_buffer_min": 44.0,
+    "note": "Correlation between consecutive legs is strong, but shared airport/weather shocks can act as confounders."
+  }
+}

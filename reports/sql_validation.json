@@ -1,0 +1,212 @@
+{
+  "engine": "DuckDB (validating PostgreSQL-compatible SQL)",
+  "airline_kpis": [
+    {
+      "iata_code": "AS",
+      "airline_name": "Alaska Airlines Inc.",
+      "total_flights": 39727,
+      "operated_flights": 39511.0,
+      "cancellation_rate_pct": 0.54,
+      "otp_pct": 85.93,
+      "avg_arr_delay_min": -0.54,
+      "otp_rank": 1
+    },
+    {
+      "iata_code": "HA",
+      "airline_name": "Hawaiian Airlines Inc.",
+      "total_flights": 18532,
+      "operated_flights": 18490.0,
+      "cancellation_rate_pct": 0.23,
+      "otp_pct": 85.39,
+      "avg_arr_delay_min": 4.28,
+      "otp_rank": 2
+    },
+    {
+      "iata_code": "DL",
+      "airline_name": "Delta Air Lines Inc.",
+      "total_flights": 199471,
+      "operated_flights": 196573.0,
+      "cancellation_rate_pct": 1.45,
+      "otp_pct": 84.23,
+      "avg_arr_delay_min": 1.81,
+      "otp_rank": 3
+    },
+    {
+      "iata_code": "VX",
+      "airline_name": "Virgin America",
+      "total_flights": 13827,
+      "operated_flights": 13535.0,
+      "cancellation_rate_pct": 2.11,
+      "otp_pct": 81.19,
+      "avg_arr_delay_min": 4.73,
+      "otp_rank": 4
+    },
+    {
+      "iata_code": "WN",
+      "airline_name": "Southwest Airlines Co.",
+      "total_flights": 299459,
+      "operated_flights": 292090.0,
+      "cancellation_rate_pct": 2.46,
+      "otp_pct": 81.18,
+      "avg_arr_delay_min": 3.38,
+      "otp_rank": 5
+    },
+    {
+      "iata_code": "US",
+      "airline_name": "US Airways Inc.",
+      "total_flights": 98158,
+      "operated_flights": 94841.0,
+      "cancellation_rate_pct": 3.38,
+      "otp_pct": 80.04,
+      "avg_arr_delay_min": 4.39,
+      "otp_rank": 6
+    },
+    {
+      "iata_code": "OO",
+      "airline_name": "Skywest Airlines Inc.",
+      "total_flights": 142181,
+      "operated_flights": 138972.0,
+      "cancellation_rate_pct": 2.26,
+      "otp_pct": 78.87,
+      "avg_arr_delay_min": 7.74,
+      "otp_rank": 7
+    },
+    {
+      "iata_code": "AA",
+      "airline_name": "American Airlines Inc.",
+      "total_flights": 129860,
+      "operated_flights": 124978.0,
+      "cancellation_rate_pct": 3.76,
+      "otp_pct": 78.22,
+      "avg_arr_delay_min": 7.03,
+      "otp_rank": 8
+    },
+    {
+      "iata_code": "UA",
+      "airline_name": "United Air Lines Inc.",
+      "total_flights": 118233,
+      "operated_flights": 115619.0,
+      "cancellation_rate_pct": 2.21,
+      "otp_pct": 77.79,
+      "avg_arr_delay_min": 6.09,
+      "otp_rank": 9
+    },
+    {
+      "iata_code": "EV",
+      "airline_name": "Atlantic Southeast Airlines",
+      "total_flights": 149253,
+      "operated_flights": 142414.0,
+      "cancellation_rate_pct": 4.58,
+      "otp_pct": 77.44,
+      "avg_arr_delay_min": 8.43,
+      "otp_rank": 10
+    },
+    {
+      "iata_code": "NK",
+      "airline_name": "Spirit Air Lines",
+      "total_flights": 26232,
+      "operated_flights": 25729.0,
+      "cancellation_rate_pct": 1.92,
+      "otp_pct": 71.95,
+      "avg_arr_delay_min": 12.45,
+      "otp_rank": 11
+    },
+    {
+      "iata_code": "B6",
+      "airline_name": "JetBlue Airways",
+      "total_flights": 63964,
+      "operated_flights": 61108.0,
+      "cancellation_rate_pct": 4.47,
+      "otp_pct": 71.54,
+      "avg_arr_delay_min": 11.99,
+      "otp_rank": 12
+    },
+    {
+      "iata_code": "MQ",
+      "airline_name": "American Eagle Airlines Inc.",
+      "total_flights": 84986,
+      "operated_flights": 76780.0,
+      "cancellation_rate_pct": 9.66,
+      "otp_pct": 67.31,
+      "avg_arr_delay_min": 16.68,
+      "otp_rank": 13
+    },
+    {
+      "iata_code": "F9",
+      "airline_name": "Frontier Airlines Inc.",
+      "total_flights": 19588,
+      "operated_flights": 19330.0,
+      "cancellation_rate_pct": 1.32,
+      "otp_pct": 64.95,
+      "avg_arr_delay_min": 21.64,
+      "otp_rank": 14
+    }
+  ],
+  "top_10_worst_routes": [
+    {
+      "route": "PBI -> LGA",
+      "operated_flights": 833,
+      "delay_rate_pct": 41.66,
+      "avg_arr_delay_min": 25.61
+    },
+    {
+      "route": "RDU -> LGA",
+      "operated_flights": 578,
+      "delay_rate_pct": 41.18,
+      "avg_arr_delay_min": 25.54
+    },
+    {
+      "route": "LGA -> RDU",
+      "operated_flights": 576,
+      "delay_rate_pct": 39.76,
+      "avg_arr_delay_min": 20.18
+    },
+    {
+      "route": "ORD -> XNA",
+      "operated_flights": 616,
+      "delay_rate_pct": 39.12,
+      "avg_arr_delay_min": 22.62
+    },
+    {
+      "route": "BOS -> LGA",
+      "operated_flights": 1883,
+      "delay_rate_pct": 38.98,
+      "avg_arr_delay_min": 21.68
+    },
+    {
+      "route": "BOS -> FLL",
+      "operated_flights": 616,
+      "delay_rate_pct": 38.31,
+      "avg_arr_delay_min": 16.99
+    },
+    {
+      "route": "DEN -> ASE",
+      "operated_flights": 512,
+      "delay_rate_pct": 38.28,
+      "avg_arr_delay_min": 20.01
+    },
+    {
+      "route": "RSW -> BOS",
+      "operated_flights": 647,
+      "delay_rate_pct": 38.18,
+      "avg_arr_delay_min": 17.85
+    },
+    {
+      "route": "BOS -> RSW",
+      "operated_flights": 644,
+      "delay_rate_pct": 37.89,
+      "avg_arr_delay_min": 16.26
+    },
+    {
+      "route": "ORD -> ICT",
+      "operated_flights": 520,
+      "delay_rate_pct": 37.88,
+      "avg_arr_delay_min": 21.3
+    }
+  ],
+  "consecutive_leg_lag_analysis": {
+    "linked_legs": 1015863,
+    "avg_dep_delay_after_late_inbound": 44.14,
+    "avg_dep_delay_after_ontime_inbound": 3.09
+  }
+}

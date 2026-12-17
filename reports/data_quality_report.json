@@ -1,0 +1,12 @@
+{
+  "provenance": "US DOT BTS 2015 Flight Delays (Q1: Jan-Mar 2015)",
+  "initial_q1_rows": 1403471,
+  "duplicates_removed": 0,
+  "midnight_2400_timestamps_fixed": 0,
+  "cancelled_flights_preserved": 43501,
+  "diverted_flights": 3156,
+  "operated_clean_rows": 1356814,
+  "missing_tail_numbers_in_raw_q1": 8190,
+  "overall_delay_rate_pct": 21.12,
+  "cancellation_rate_pct": 3.1
+}
